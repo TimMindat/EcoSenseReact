@@ -1,6 +1,26 @@
 import { AQI_BREAKPOINTS } from '../constants/aqiBreakpoints';
 import { AQI_CATEGORIES } from '../constants/aqiCategories';
 
+/**
+ * The app's data layer expresses every pollutant concentration in µg/m³
+ * (CO is normalised to mg/m³ so it can be compared against its WHO guideline).
+ * The US EPA AQI breakpoint tables, however, are defined in **ppb** for the
+ * gaseous pollutants (O3, NO2, SO2) and **ppm** for CO. Feeding µg/m³ values
+ * straight into those tables inflates the gaseous sub-indices roughly twofold,
+ * so concentrations must be converted to the breakpoint unit first.
+ *
+ * Conversion uses the molar volume at 25 °C (24.45 L/mol):
+ *   ppb = µg/m³ × 24.45 / molarMass
+ *   ppm = mg/m³ × 24.45 / molarMass
+ * PM2.5 and PM10 breakpoints are already in µg/m³, so they need no factor.
+ */
+const BREAKPOINT_UNIT_FACTORS: Record<string, number> = {
+  o3: 24.45 / 48.0, //     µg/m³ → ppb
+  no2: 24.45 / 46.0055, // µg/m³ → ppb
+  so2: 24.45 / 64.066, //  µg/m³ → ppb
+  co: 24.45 / 28.01 //     mg/m³ → ppm
+};
+
 export class AQICalculator {
   /**
    * Calculate AQI based on pollutant measurements
@@ -72,15 +92,19 @@ export class AQICalculator {
       console.warn(`No breakpoints defined for pollutant: ${pollutant}`);
       return -1;
     }
-    
+
+    // Convert the concentration into the unit the breakpoint table expects
+    // (ppb for O3/NO2/SO2, ppm for CO). Particulates are already in µg/m³.
+    const value = concentration * (BREAKPOINT_UNIT_FACTORS[pollutant] ?? 1);
+
     // Find the appropriate breakpoint range
     for (const bp of breakpoints) {
-      if (concentration <= bp.concentration.high) {
+      if (value <= bp.concentration.high) {
         // Linear interpolation formula:
         // AQI = ((I_high - I_low) / (C_high - C_low)) * (C - C_low) + I_low
         const aqi = 
           ((bp.index.high - bp.index.low) / (bp.concentration.high - bp.concentration.low)) * 
-          (concentration - bp.concentration.low) + 
+          (value - bp.concentration.low) + 
           bp.index.low;
         
         return aqi;
