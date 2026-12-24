@@ -1,4 +1,3 @@
-import React from 'react';
 import { NavLink } from './NavLink';
 import { AuthButtons } from './AuthButtons';
 import { X } from 'lucide-react';

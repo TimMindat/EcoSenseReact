@@ -1,4 +1,3 @@
-import React from 'react';
 import { PollutantCard } from './PollutantCard';
 import { PollutantData } from '../../lib/types/airQuality';
 import { motion } from 'framer-motion';

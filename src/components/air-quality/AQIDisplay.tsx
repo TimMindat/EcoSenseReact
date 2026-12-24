@@ -1,4 +1,3 @@
-import React from 'react';
 import { useAQICalculation } from '../../lib/hooks/useAQICalculation';
 import { AQIStatus } from './AQIStatus';
 import { AQIDetails } from './AQIDetails';

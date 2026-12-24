@@ -13,15 +13,8 @@ export interface AirQualityData {
 }
 
 export interface PollutantData {
+  /** Pollutant concentrations keyed by pollutant id (co, no, no2, o3, so2, pm2_5, pm10, nh3). */
   [key: string]: number;
-  co?: number;    // μg/m3
-  no?: number;    // μg/m3
-  no2?: number;   // μg/m3
-  o3?: number;    // μg/m3
-  so2?: number;   // μg/m3
-  pm2_5?: number; // μg/m3
-  pm10?: number;  // μg/m3
-  nh3?: number;   // μg/m3
 }
 
 export interface AirQualityStatus {
@@ -31,3 +24,11 @@ export interface AirQualityStatus {
   textColor: string;
   percentage: number;
 }
+
+export type {
+  HistoricalDataPoint,
+  DateRange,
+  PollutantFilter,
+  ChartConfig,
+  PollutantChartConfigs
+} from './airQualityHistory';

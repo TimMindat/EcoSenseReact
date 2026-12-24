@@ -1,19 +1,12 @@
-import React from 'react';
 import { Link } from '../components/Link';
 import { 
   Activity, 
   User,
   Building2,
   LandPlot,
-  Target,
   Brain,
-  Smartphone,
-  Leaf,
-  LineChart,
   ArrowRight,
-  Bell,
-  Shield,
-  Globe
+  Bell
 } from 'lucide-react';
 import { UserTypeCard } from '../components/home/UserTypeCard';
 import { FeatureCard } from '../components/home/FeatureCard';

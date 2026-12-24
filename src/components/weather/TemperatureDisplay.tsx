@@ -1,13 +1,13 @@
-import React from 'react';
-
 interface TemperatureDisplayProps {
   value: number;
+  label?: string;
   size?: 'sm' | 'md' | 'lg';
   showUnit?: boolean;
 }
 
 export function TemperatureDisplay({ 
   value, 
+  label,
   size = 'md',
   showUnit = true 
 }: TemperatureDisplayProps) {
@@ -26,6 +26,7 @@ export function TemperatureDisplay({
 
   return (
     <span className={`${sizeClasses[size]} font-bold ${tempColor}`}>
+      {label && <span className="text-xs font-normal text-gray-500 mr-1">{label}</span>}
       {formattedTemp}{showUnit && '°C'}
     </span>
   );

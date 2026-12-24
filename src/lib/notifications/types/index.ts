@@ -1,12 +1,24 @@
+export interface NotificationOptions {
+  body?: string;
+  icon?: string;
+  badge?: string;
+  tag?: string;
+  requireInteraction?: boolean;
+  silent?: boolean;
+  data?: any;
+}
+
 export interface NotificationPayload {
   title: string;
   body: string;
   tag?: string;
+  silent?: boolean;
+  requireInteraction?: boolean;
   data?: {
     url?: string;
     [key: string]: any;
   };
-  requireInteraction?: boolean;
+  options?: Partial<NotificationOptions>;
 }
 
 export interface NotificationPreferences {

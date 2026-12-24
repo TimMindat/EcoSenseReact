@@ -1,5 +1,4 @@
-import React from 'react';
-import { Cloud, Wind, Droplets, Thermometer, MapPin, ExternalLink, Loader2, AlertCircle } from 'lucide-react';
+import { Cloud, ExternalLink, Loader2, AlertCircle } from 'lucide-react';
 import { useWeather } from '../../lib/hooks/useWeather';
 import { LocationSelector } from './LocationSelector';
 import { WeatherDetails } from './WeatherDetails';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { formatTooltipDateTime } from '../../lib/utils/dateFormatters';
 import { POLLUTANT_LIMITS } from '../../lib/constants/pollutants';
 
@@ -16,7 +15,7 @@ export function ChartTooltip({ active, payload, label }: ChartTooltipProps) {
   return (
     <div className="bg-white p-4 border border-gray-200 rounded-lg shadow-lg">
       <p className="font-medium text-gray-900 mb-2">
-        {formatTooltipDateTime(label)}
+        {label !== undefined ? formatTooltipDateTime(label) : ''}
       </p>
       <div className="space-y-1">
         {payload.map((entry, index) => (

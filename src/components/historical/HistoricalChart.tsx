@@ -1,4 +1,4 @@
-import React, { forwardRef, useEffect } from 'react';
+import { forwardRef, useEffect } from 'react';
 import {
   LineChart,
   Line,
@@ -24,8 +24,8 @@ const CHART_COLORS = [
 
 interface HistoricalChartProps {
   data: HistoricalDataPoint[];
-  selectedPollutants: string[];
-  timeRange: {
+  selectedPollutants?: string[];
+  timeRange?: {
     start: Date;
     end: Date;
   };
@@ -34,8 +34,11 @@ interface HistoricalChartProps {
 
 export const HistoricalChart = forwardRef<HTMLDivElement, HistoricalChartProps>(
   ({ data, selectedPollutants, timeRange, onValidationError }, ref) => {
+    const pollutants = selectedPollutants ?? Object.keys(POLLUTANT_LIMITS);
+
     useEffect(() => {
-      // Validate chart dates
+      // Validate chart dates when a range is provided.
+      if (!timeRange) return;
       const validation = validateChartDates(data, timeRange.start, timeRange.end);
       if (!validation.isValid && onValidationError) {
         onValidationError(validation.errors);
@@ -60,9 +63,11 @@ export const HistoricalChart = forwardRef<HTMLDivElement, HistoricalChartProps>(
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis
                 dataKey="timestamp"
-                tickFormatter={formatChartDate}
+                tickFormatter={(value) => formatChartDate(Number(value))}
                 type="number"
-                domain={[timeRange.start.getTime() / 1000, timeRange.end.getTime() / 1000]}
+                domain={timeRange
+                  ? [timeRange.start.getTime() / 1000, timeRange.end.getTime() / 1000]
+                  : ['auto', 'auto']}
                 scale="time"
                 tick={{ fontSize: 12, angle: 0 }}
                 tickCount={7}
@@ -71,14 +76,14 @@ export const HistoricalChart = forwardRef<HTMLDivElement, HistoricalChartProps>(
               />
               <YAxis />
               <Tooltip
-                labelFormatter={formatTooltipDate}
-                formatter={(value: number, name: string) => [
-                  value.toFixed(2),
-                  POLLUTANT_LIMITS[name]?.label || name
+                labelFormatter={(label) => formatTooltipDate(Number(label))}
+                formatter={(value, name) => [
+                  Number(value).toFixed(2),
+                  POLLUTANT_LIMITS[String(name)]?.label || String(name)
                 ]}
               />
               <Legend />
-              {selectedPollutants.map((pollutant, index) => {
+              {pollutants.map((pollutant, index) => {
                 const pollutantInfo = POLLUTANT_LIMITS[pollutant];
                 if (!pollutantInfo) return null;
 

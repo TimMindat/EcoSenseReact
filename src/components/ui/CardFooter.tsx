@@ -1,4 +1,3 @@
-import React from 'react';
 import { LucideIcon } from 'lucide-react';
 import { formatTimestamp } from '../../lib/utils/formatting';
 

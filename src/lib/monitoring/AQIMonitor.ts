@@ -1,6 +1,5 @@
 import { AQIValidator } from '../validation/AQIValidator';
 import { getAirQualityData } from '../api/airQuality';
-import { AirQualityData } from '../types/airQuality';
 
 interface MonitoringResult {
   status: 'success' | 'error';

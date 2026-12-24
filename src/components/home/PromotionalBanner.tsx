@@ -1,4 +1,3 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Wind, CloudSun, ArrowRight, Activity } from 'lucide-react';
 import { motion } from 'framer-motion';

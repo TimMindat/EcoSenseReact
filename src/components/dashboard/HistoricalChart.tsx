@@ -1,4 +1,3 @@
-import React from 'react';
 import {
   ResponsiveContainer,
   LineChart,
@@ -45,7 +44,7 @@ export function HistoricalChart({ data, selectedPollutants, timeRange }: Histori
             />
             <YAxis />
             <Tooltip
-              labelFormatter={(timestamp) => formatTimestamp(timestamp)}
+              labelFormatter={(timestamp) => formatTimestamp(Number(timestamp))}
               contentStyle={{ backgroundColor: 'rgba(255, 255, 255, 0.95)', borderRadius: '8px' }}
             />
             <Legend />

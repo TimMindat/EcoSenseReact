@@ -1,4 +1,3 @@
-import React from 'react';
 import { Wind, MapPin, ExternalLink } from 'lucide-react';
 import { Location } from '../../lib/types/location';
 

@@ -43,7 +43,7 @@ export class NotificationService {
     try {
       const notification = new Notification(message, options);
       notification.onclick = this.handleNotificationClick;
-      this.logger.log('Notification sent', { message, success: true });
+      this.logger.log('Notification sent', { success: true });
     } catch (error) {
       this.logger.error('Failed to send notification', error);
       this.queue.addWithRetry(message, options);

@@ -1,6 +1,5 @@
-import React from 'react';
 import { format } from 'date-fns';
-import { Cloud, Droplets, Wind } from 'lucide-react';
+import { Droplets, Wind } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { HistoricalWeather } from '../../lib/types/weather';
 import { TemperatureDisplay } from './TemperatureDisplay';

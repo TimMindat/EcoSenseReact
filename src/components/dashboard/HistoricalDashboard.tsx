@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { PollutantSelector } from './PollutantSelector';
 import { TimeRangeSelector } from './TimeRangeSelector';
 import { HistoricalChart } from './HistoricalChart';

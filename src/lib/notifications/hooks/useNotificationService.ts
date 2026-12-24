@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { NotificationManager } from '../NotificationManager';
-import { useAirQuality } from '../../hooks/useAirQuality';
+import { useAirQuality } from '../../api/hooks/useAirQuality';
 
 export function useNotificationService() {
   const [state, setState] = useState({

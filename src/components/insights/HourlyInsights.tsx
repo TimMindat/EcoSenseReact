@@ -1,4 +1,3 @@
-import React from 'react';
 import { WeatherResponse } from '../../lib/types/weather';
 import { AirQualityData } from '../../lib/types/airQuality';
 import { InsightCard } from './InsightCard';

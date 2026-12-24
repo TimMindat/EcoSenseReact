@@ -20,6 +20,16 @@ export function formatTooltipDate(timestamp: number): string {
   }
 }
 
+export function formatExportDate(timestamp: number): string {
+  try {
+    const date = fromUnixTime(timestamp);
+    return isValid(date) ? format(date, 'yyyy-MM-dd HH:mm:ss') : 'Invalid Date';
+  } catch (error) {
+    console.error('Error formatting export date:', error);
+    return 'Invalid Date';
+  }
+}
+
 export function validateDateRange(startDate: Date, endDate: Date): boolean {
   if (!isValid(startDate) || !isValid(endDate)) {
     return false;

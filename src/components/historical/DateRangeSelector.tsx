@@ -1,4 +1,3 @@
-import React from 'react';
 import { Calendar } from 'lucide-react';
 import { DateRange } from '../../lib/types/airQualityHistory';
 

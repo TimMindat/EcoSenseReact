@@ -1,4 +1,3 @@
-import React from 'react';
 import { AlertCircle, CheckCircle2, RefreshCw } from 'lucide-react';
 import { useAQIValidation } from '../../lib/hooks/useAQIValidation';
 import { formatTimestamp } from '../../lib/utils/formatting';

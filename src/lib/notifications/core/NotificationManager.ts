@@ -1,4 +1,4 @@
-import { getMessaging, getToken, onMessage, deleteToken } from 'firebase/messaging';
+import { getMessaging, onMessage } from 'firebase/messaging';
 import { app } from '../../firebase';
 import { TokenManager } from './TokenManager';
 import { NotificationLogger } from './NotificationLogger';

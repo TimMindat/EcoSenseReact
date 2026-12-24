@@ -1,4 +1,3 @@
-import React from 'react';
 import { getAQIStatusColor } from '../../lib/utils/airQuality';
 
 interface AQIStatusProps {
@@ -7,7 +6,7 @@ interface AQIStatusProps {
 }
 
 export function AQIStatus({ aqi, category }: AQIStatusProps) {
-  const { color, bgColor, textColor } = getAQIStatusColor(aqi);
+  const { bgColor, textColor } = getAQIStatusColor(aqi);
   const percentage = (aqi / 500) * 100;
 
   return (

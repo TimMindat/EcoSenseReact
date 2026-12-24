@@ -1,5 +1,5 @@
 import React from 'react';
-import { Download, Image, FileSpreadsheet, Loader2 } from 'lucide-react';
+import { Image, FileSpreadsheet, Loader2 } from 'lucide-react';
 import { Button } from '../Button';
 import { exportChartAsImage, exportDataAsCSV } from '../../lib/utils/export';
 import { HistoricalDataPoint } from '../../lib/types/airQuality';

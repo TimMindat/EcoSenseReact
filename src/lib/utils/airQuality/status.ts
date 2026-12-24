@@ -1,4 +1,4 @@
-import { AQI_BREAKPOINTS } from '../../constants/pollutants';
+import { AQI_CATEGORIES } from '../../constants/aqiCategories';
 
 export interface AQIStatus {
   label: string;
@@ -57,5 +57,5 @@ export function getAQIStatus(aqi: number): AQIStatus {
 }
 
 export function getAQICategory(aqi: number) {
-  return AQI_BREAKPOINTS.find(({ min, max }) => aqi >= min && aqi <= max) || AQI_BREAKPOINTS[AQI_BREAKPOINTS.length - 1];
+  return AQI_CATEGORIES.find(({ min, max }) => aqi >= min && aqi <= max) || AQI_CATEGORIES[AQI_CATEGORIES.length - 1];
 }

@@ -1,12 +1,11 @@
-import { POLLUTANT_LIMITS, AQI_BREAKPOINTS } from '../constants/pollutants';
-
 export function calculatePollutantPercentage(value: number, max: number): number {
   return Math.min(Math.max((value / max) * 100, 0), 100);
 }
 
 export function getPollutantStatus(value: number, max: number) {
-  const { safe, moderate } = POLLUTANT_LIMITS[Object.keys(POLLUTANT_LIMITS)[0]].dangerLevels;
-  
+  const safe = 0.5;
+  const moderate = 0.75;
+
   if (value <= max * safe) {
     return {
       color: 'bg-green-600',

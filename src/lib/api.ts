@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { LOCATIONS, DEFAULT_LOCATION } from './config/locations';
+import { DEFAULT_LOCATION } from './config/locations';
 
 const OPENWEATHER_API_KEY = 'bd5e378503939ddaee76f12ad7a97608';
 const AIRVISUAL_API_KEY = '5ec4a4b7-1f76-4176-a0fb-92b135f402a5';

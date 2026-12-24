@@ -1,15 +1,6 @@
-import React from 'react';
 import { Droplets, AlertCircle } from 'lucide-react';
 import useSWR from 'swr';
 import { getWaterQualityData } from '../lib/api';
-
-function getQualityLabel(value: number) {
-  if (value <= 50) return { text: 'Excellent', color: 'text-green-600', width: '20%' };
-  if (value <= 100) return { text: 'Good', color: 'text-blue-600', width: '40%' };
-  if (value <= 150) return { text: 'Fair', color: 'text-yellow-600', width: '60%' };
-  if (value <= 200) return { text: 'Poor', color: 'text-orange-600', width: '80%' };
-  return { text: 'Very Poor', color: 'text-red-600', width: '100%' };
-}
 
 export function WaterQualityCard() {
   const { data, error, isLoading } = useSWR('waterQuality', getWaterQualityData, {

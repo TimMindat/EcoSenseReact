@@ -9,12 +9,11 @@ export class ServiceWorkerManager {
         throw new Error('Service Worker not supported');
       }
 
-      const registration = await navigator.serviceWorker.register('/firebase-messaging-sw.js', {
+      await navigator.serviceWorker.register('/firebase-messaging-sw.js', {
         scope: '/'
       });
 
       this.logger.log('Service Worker registered', { success: true });
-      return registration;
     } catch (error) {
       this.logger.error('Service Worker registration failed:', error);
       throw error;

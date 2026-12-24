@@ -1,4 +1,3 @@
-import React from 'react';
 import { POLLUTANT_LIMITS } from '../../lib/constants/pollutants';
 import { motion } from 'framer-motion';
 

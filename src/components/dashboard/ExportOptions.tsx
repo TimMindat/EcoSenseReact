@@ -1,6 +1,6 @@
-import React from 'react';
-import { Download, Image, FileSpreadsheet } from 'lucide-react';
+import { Image, FileSpreadsheet } from 'lucide-react';
 import { saveAs } from 'file-saver';
+import html2canvas from 'html2canvas';
 import { Button } from '../Button';
 import { POLLUTANT_LIMITS } from '../../lib/constants/pollutants';
 import { formatTimestamp } from '../../lib/utils/formatting';
@@ -14,7 +14,7 @@ interface ExportOptionsProps {
   };
 }
 
-export function ExportOptions({ data, selectedPollutants, timeRange }: ExportOptionsProps) {
+export function ExportOptions({ data, selectedPollutants }: ExportOptionsProps) {
   const handleImageExport = async (format: 'png' | 'jpg') => {
     const chart = document.querySelector('.recharts-wrapper');
     if (!chart) return;

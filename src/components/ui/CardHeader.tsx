@@ -1,4 +1,3 @@
-import React from 'react';
 import { MapPin } from 'lucide-react';
 import { LucideIcon } from 'lucide-react';
 
@@ -9,7 +8,7 @@ interface CardHeaderProps {
   location: string;
 }
 
-export function CardHeader({ title, subtitle, icon: Icon, location }: CardHeaderProps) {
+export function CardHeader({ title, icon: Icon, location }: CardHeaderProps) {
   return (
     <div className="flex items-center justify-between">
       <div className="flex items-center space-x-3">

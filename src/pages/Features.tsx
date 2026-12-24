@@ -7,7 +7,6 @@ import {
   Brain, 
   Building2, 
   BarChart2, 
-  CloudRain, 
   FileText, 
   Globe, 
   Heart, 

@@ -1,4 +1,3 @@
-import React from 'react';
 import { AlertTriangle, Info } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { POLLUTANT_LIMITS } from '../../lib/constants/pollutants';

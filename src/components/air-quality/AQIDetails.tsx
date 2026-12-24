@@ -1,4 +1,3 @@
-import React from 'react';
 import { Info } from 'lucide-react';
 import { AQIResult } from '../../lib/aqi/calculator';
 import { POLLUTANT_BREAKPOINTS } from '../../lib/aqi/breakpoints';

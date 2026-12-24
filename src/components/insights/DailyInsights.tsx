@@ -1,4 +1,3 @@
-import React from 'react';
 import { Umbrella, Shirt, Shield, AlertTriangle } from 'lucide-react';
 import { WeatherResponse } from '../../lib/types/weather';
 import { AirQualityData } from '../../lib/types/airQuality';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Users, Github, Linkedin, Mail } from 'lucide-react';
 
 const teamMembers = [

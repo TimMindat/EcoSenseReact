@@ -1,6 +1,8 @@
 import { AQI_BREAKPOINTS } from '../constants/aqiBreakpoints';
 import { AQI_CATEGORIES } from '../constants/aqiCategories';
 
+export type { AQIResult } from './types';
+
 /**
  * The app's data layer expresses every pollutant concentration in µg/m³
  * (CO is normalised to mg/m³ so it can be compared against its WHO guideline).
@@ -22,6 +24,22 @@ const BREAKPOINT_UNIT_FACTORS: Record<string, number> = {
 };
 
 export class AQICalculator {
+  /**
+   * Check that a concentration is a finite, non-negative number that falls
+   * within the defined breakpoint range for the given pollutant.
+   */
+  public static validateConcentration(pollutant: string, concentration: number): boolean {
+    const breakpoints = AQI_BREAKPOINTS[pollutant];
+    if (!breakpoints) return false;
+    if (typeof concentration !== 'number' || isNaN(concentration) || concentration < 0) {
+      return false;
+    }
+
+    const value = concentration * (BREAKPOINT_UNIT_FACTORS[pollutant] ?? 1);
+    const lastBp = breakpoints[breakpoints.length - 1];
+    return value <= lastBp.concentration.high;
+  }
+
   /**
    * Calculate AQI based on pollutant measurements
    * @param measurements Object containing pollutant measurements

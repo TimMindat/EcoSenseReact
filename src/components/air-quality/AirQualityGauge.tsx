@@ -1,4 +1,3 @@
-import React from 'react';
 import { calculatePollutantPercentage, getPollutantStatus } from '../../lib/utils/airQuality';
 
 interface AirQualityGaugeProps {

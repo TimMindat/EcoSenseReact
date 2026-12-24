@@ -1,4 +1,3 @@
-import React from 'react';
 import { RefreshCw } from 'lucide-react';
 import { formatTimestamp } from '../../lib/utils/formatting';
 import { Location } from '../../lib/types/location';

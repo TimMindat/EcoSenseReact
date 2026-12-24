@@ -1,4 +1,3 @@
-import React from 'react';
 import { AlertCircle } from 'lucide-react';
 import { useTemperatureRange } from '../../lib/hooks/useTemperatureRange';
 import { TemperatureDisplay } from './TemperatureDisplay';
@@ -37,12 +36,12 @@ export function TemperatureRangeCard() {
     <div className="flex items-center space-x-4">
       <div>
         <span className="text-sm text-gray-600">Low</span>
-        <TemperatureDisplay value={range.min} size="sm" showUnit={false} />
+        <TemperatureDisplay value={range.low} size="sm" showUnit={false} />
       </div>
       <div className="text-gray-300">/</div>
       <div>
         <span className="text-sm text-gray-600">High</span>
-        <TemperatureDisplay value={range.max} size="sm" showUnit={true} />
+        <TemperatureDisplay value={range.high} size="sm" showUnit={true} />
       </div>
     </div>
   );

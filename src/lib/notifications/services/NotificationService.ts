@@ -1,18 +1,15 @@
-import { NotificationManager } from '../NotificationManager';
 import { NotificationQueue } from './NotificationQueue';
-import { NotificationLogger } from './NotificationLogger';
+import { NotificationLogger } from '../core/NotificationLogger';
 import { validateNotificationPermission } from '../utils/validation';
 import { createNotificationOptions } from '../utils/options';
 import type { NotificationPayload } from '../types';
 
 export class NotificationService {
   private static instance: NotificationService;
-  private manager: NotificationManager;
   private queue: NotificationQueue;
   private logger: NotificationLogger;
 
   private constructor() {
-    this.manager = NotificationManager.getInstance();
     this.queue = new NotificationQueue();
     this.logger = new NotificationLogger();
   }
@@ -40,7 +37,7 @@ export class NotificationService {
         notification.close();
       };
 
-      this.logger.log('Notification sent', { success: true, payload });
+      this.logger.log('Notification sent', { success: true });
       return true;
     } catch (error) {
       this.logger.error('Failed to send notification', error);

@@ -4,7 +4,7 @@ import { Location } from '../types/location';
 import { HistoricalWeather } from '../types/weather';
 
 export function useHistoricalWeather(location: Location) {
-  const { data, error, isLoading } = useSWR<HistoricalWeather>(
+  const { data, error, isLoading } = useSWR<HistoricalWeather | null>(
     ['historicalWeather', location.coordinates],
     () => getHistoricalWeatherData(location.coordinates.lat, location.coordinates.lon),
     {

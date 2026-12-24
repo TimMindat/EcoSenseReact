@@ -1,4 +1,3 @@
-import React from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { User, Settings, Clock, Activity, LogOut } from 'lucide-react';
 import { Link } from '../components/Link';

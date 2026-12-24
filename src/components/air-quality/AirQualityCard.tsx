@@ -1,5 +1,3 @@
-import React from 'react';
-import { Wind, MapPin, ExternalLink } from 'lucide-react';
 import { useAirQuality } from '../../lib/hooks/useAirQuality';
 import { AirQualityHeader } from './AirQualityHeader';
 import { AirQualityStatus } from './AirQualityStatus';

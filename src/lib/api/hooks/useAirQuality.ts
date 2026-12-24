@@ -1,7 +1,8 @@
 import useSWR from 'swr';
 import { getAirQualityData, validateAirQualityData } from '../airQuality';
 import { API_CONFIG } from '../config';
-import type { AirQualityData, AirQualityError } from '../types/airQuality';
+import type { AirQualityData } from '../../types/airQuality';
+import type { AirQualityError } from '../types/airQuality';
 
 interface UseAirQualityOptions {
   lat?: number;
@@ -30,7 +31,7 @@ export function useAirQuality({
     mutate
   } = useSWR(
     ['airQuality', lat, lon],
-    () => getAirQualityData(lat, lon),
+    () => getAirQualityData({ name: API_CONFIG.DEFAULT_LOCATION.city, coordinates: { lat, lon } }),
     {
       refreshInterval,
       shouldRetryOnError: true,
@@ -52,10 +53,10 @@ export function useAirQuality({
   );
 
   return {
-    data,
+    data: data ?? null,
     error,
     isLoading,
     isValidating,
-    refresh: () => mutate(),
+    refresh: async () => { await mutate(); },
   };
 }

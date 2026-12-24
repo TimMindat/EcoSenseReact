@@ -8,6 +8,6 @@ export function createNotificationOptions(payload: NotificationPayload): Notific
     tag: payload.tag,
     requireInteraction: payload.requireInteraction ?? false,
     silent: payload.silent ?? false,
-    ...payload.options
+    ...(payload.options ?? {})
   };
 }

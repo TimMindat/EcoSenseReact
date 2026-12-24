@@ -1,4 +1,3 @@
-import React from 'react';
 import { Bell, BellOff, Loader2 } from 'lucide-react';
 import { Button } from '../Button';
 import { useNotificationService } from '../../lib/notifications/hooks/useNotificationService';

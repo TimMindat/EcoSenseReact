@@ -1,29 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Download } from 'lucide-react';
 import { DateRangeSelector } from './DateRangeSelector';
 import { FilterControls } from './FilterControls';
 import { HistoricalChart } from './HistoricalChart';
 import { useHistoricalData } from '../../lib/hooks/useHistoricalData';
-import { PollutantChartConfigs } from '../../lib/types/airQualityHistory';
+import { HistoricalDataPoint } from '../../lib/types/airQuality';
 import { POLLUTANT_LIMITS } from '../../lib/constants/pollutants';
-
-const CHART_COLORS = [
-  '#2563eb', // blue-600
-  '#dc2626', // red-600
-  '#16a34a', // green-600
-  '#9333ea', // purple-600
-  '#ca8a04', // yellow-600
-  '#0891b2', // cyan-600
-];
-
-const initialChartConfigs: PollutantChartConfigs = Object.keys(POLLUTANT_LIMITS).reduce((acc, key, index) => ({
-  ...acc,
-  [key]: {
-    visible: true,
-    color: CHART_COLORS[index % CHART_COLORS.length],
-    strokeWidth: 2
-  }
-}), {} as PollutantChartConfigs);
 
 export function HistoricalDataSection() {
   const {
@@ -36,8 +18,7 @@ export function HistoricalDataSection() {
     sortData
   } = useHistoricalData();
 
-  const [data, setData] = useState([]);
-  const [chartConfigs, setChartConfigs] = useState(initialChartConfigs);
+  const [data, setData] = useState<HistoricalDataPoint[]>([]);
 
   useEffect(() => {
     const loadData = async () => {
@@ -81,11 +62,7 @@ export function HistoricalDataSection() {
         onFilterChange={setFilters}
       />
 
-      <HistoricalChart
-        data={data}
-        chartConfigs={chartConfigs}
-        onConfigChange={setChartConfigs}
-      />
+      <HistoricalChart data={data} />
     </div>
   );
 }

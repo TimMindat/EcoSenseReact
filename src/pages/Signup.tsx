@@ -7,12 +7,12 @@ import { useAuth } from '../contexts/AuthContext';
 
 export function Signup() {
   const navigate = useNavigate();
-  const { signup, error } = useAuth();
+  const { signup } = useAuth();
 
-  const handleSubmit = async (e: React.FormEvent, email: string, password: string, name: string) => {
+  const handleSubmit = async (e: React.FormEvent, email: string, password: string, name?: string) => {
     e.preventDefault();
     try {
-      await signup(email, password, name);
+      await signup(email, password, name ?? '');
       navigate('/');
     } catch (err) {
       // Error is handled by the AuthContext and displayed in the form

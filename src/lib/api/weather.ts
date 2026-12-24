@@ -3,6 +3,10 @@ import { WeatherResponse } from '../types/weather';
 import { Location } from '../types/location';
 import { DEFAULT_LOCATION } from '../constants/locations';
 
+export { getTemperatureRange } from './services/temperatureRange';
+export { getHistoricalWeather as getHistoricalWeatherData } from './services/historicalWeather';
+export { getForecast as getForecastData } from './services/forecast';
+
 const WEATHER_API_KEY = '0f6278ac6aab4c35907220558240912';
 const BASE_URL = 'https://api.weatherapi.com/v1';
 

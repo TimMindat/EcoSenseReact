@@ -1,4 +1,3 @@
-import React from 'react';
 import { Sliders } from 'lucide-react';
 import { PollutantFilter } from '../../lib/types/airQualityHistory';
 import { POLLUTANT_LIMITS } from '../../lib/constants/pollutants';
@@ -24,7 +23,7 @@ export function FilterControls({ filters, onFilterChange }: FilterControlsProps)
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {filters.map((filter, index) => {
-          const pollutant = POLLUTANT_LIMITS[filter.id];
+          const pollutant = POLLUTANT_LIMITS[filter.id as string];
           if (!pollutant) return null;
 
           return (

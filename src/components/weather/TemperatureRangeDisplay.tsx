@@ -1,4 +1,3 @@
-import React from 'react';
 import { TemperatureRange, validateTemperatureRange } from '../../lib/utils/temperature';
 import { TemperatureDisplay } from './TemperatureDisplay';
 import { AlertCircle } from 'lucide-react';

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { MapPin, Search, X, ChevronDown, Navigation2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { EGYPT_GOVERNORATES } from '../../lib/constants/locations';

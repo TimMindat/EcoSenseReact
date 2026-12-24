@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { DEFAULT_LOCATION } from '../config/locations';
 import { API_CONFIG } from './config';
-import { AirQualityData } from '../types/airQuality';
+import { AirQualityData, HistoricalDataPoint } from '../types/airQuality';
 
 const OPENWEATHER_API_KEY = API_CONFIG.OPENWEATHER_API_KEY;
 const API_TIMEOUT = 10000; // 10 seconds
@@ -113,16 +113,67 @@ function validateAndTransformData(data: any, location: Location): AirQualityData
   }
 }
 
+/**
+ * Lightweight structural validation for an AirQualityData payload.
+ */
+export function validateAirQualityData(data: any): data is AirQualityData {
+  if (!data || !Array.isArray(data.list) || data.list.length === 0) {
+    return false;
+  }
+  const measurement = data.list[0];
+  return typeof measurement?.main?.aqi === 'number' && Boolean(measurement?.components);
+}
+
 // Add a test function to verify API connectivity
 export async function testApiConnection(): Promise<boolean> {
   try {
     const { lat, lon } = DEFAULT_LOCATION.coordinates;
-    const response = await api.get(
-      `https://api.openweathermap.org/data/2.5/air_pollution?lat=${lat}&lon=${lon}&appid=${OPENWEATHER_API_KEY}`
-    );
-    return response.status === 200;
+    const url = `https://api.openweathermap.org/data/2.5/air_pollution?lat=${lat}&lon=${lon}&appid=${OPENWEATHER_API_KEY}`;
+    const response = await api.get(url);
+    return Boolean(response.data?.list?.[0]);
   } catch (error) {
     console.error('API connection test failed:', error);
     return false;
+  }
+}
+
+/**
+ * Fetch historical air quality data for a date range.
+ * OpenWeatherMap expects `start` and `end` as Unix timestamps (seconds).
+ */
+export async function getHistoricalData(
+  startDate: Date,
+  endDate: Date,
+  location: Location = DEFAULT_LOCATION
+): Promise<HistoricalDataPoint[]> {
+  try {
+    const { lat, lon } = location.coordinates;
+    const start = Math.floor(startDate.getTime() / 1000);
+    const end = Math.floor(endDate.getTime() / 1000);
+    const url = `https://api.openweathermap.org/data/2.5/air_pollution/history?lat=${lat}&lon=${lon}&start=${start}&end=${end}&appid=${OPENWEATHER_API_KEY}`;
+
+    const response = await api.get(url);
+    const list = response.data?.list;
+    if (!Array.isArray(list)) {
+      return [];
+    }
+
+    return list.map((item: any): HistoricalDataPoint => {
+      const components: Record<string, number> = {};
+      const expectedPollutants = ['co', 'no', 'no2', 'o3', 'so2', 'pm2_5', 'pm10', 'nh3'];
+      for (const pollutant of expectedPollutants) {
+        const raw = item?.components?.[pollutant];
+        components[pollutant] = typeof raw === 'number' && !isNaN(raw)
+          ? (pollutant === 'co' ? raw / 1000 : raw)
+          : 0;
+      }
+      return {
+        timestamp: item?.dt ? item.dt * 1000 : Date.now(),
+        components
+      };
+    });
+  } catch (error) {
+    console.error('Error fetching historical air quality data:', error);
+    return [];
   }
 }

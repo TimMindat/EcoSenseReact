@@ -1,5 +1,4 @@
 import { AirQualityData } from '../../types/airQuality';
-import { getAQIStatus } from './status';
 
 export interface AQIRecommendation {
   message: string;
@@ -9,7 +8,6 @@ export interface AQIRecommendation {
 
 export function getAQIRecommendation(airQuality: AirQualityData): AQIRecommendation {
   const aqi = airQuality.list[0].main.aqi;
-  const { label } = getAQIStatus(aqi);
 
   if (aqi <= 50) {
     return {

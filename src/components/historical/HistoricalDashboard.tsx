@@ -1,7 +1,7 @@
-import React, { useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import { AlertCircle } from 'lucide-react';
-import { PollutantSelector } from './PollutantSelector';
-import { TimeRangeSelector } from './TimeRangeSelector';
+import { PollutantSelector } from '../dashboard/PollutantSelector';
+import { TimeRangeSelector } from '../dashboard/TimeRangeSelector';
 import { HistoricalChart } from './HistoricalChart';
 import { ExportOptions } from './ExportOptions';
 import { useHistoricalData } from '../../hooks/useHistoricalData';

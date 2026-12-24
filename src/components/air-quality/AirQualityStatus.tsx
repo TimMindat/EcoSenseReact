@@ -1,4 +1,3 @@
-import React from 'react';
 import { getAQIStatus } from '../../lib/utils/airQuality';
 import { motion } from 'framer-motion';
 

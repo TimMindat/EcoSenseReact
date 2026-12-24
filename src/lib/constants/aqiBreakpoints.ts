@@ -1,4 +1,9 @@
-export const AQI_BREAKPOINTS = {
+export interface AQIBreakpoint {
+  concentration: { low: number; high: number };
+  index: { low: number; high: number };
+}
+
+export const AQI_BREAKPOINTS: Record<string, AQIBreakpoint[]> = {
   'pm2_5': [
     {
       concentration: { low: 0, high: 12.0 },
